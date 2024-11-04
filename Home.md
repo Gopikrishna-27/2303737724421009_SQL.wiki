@@ -140,7 +140,115 @@ GROUP BY department;
 ![Screenshot 2024-11-04 160107](https://github.com/user-attachments/assets/a5b2e1a2-7b6a-4786-8704-4b7f8c5a09c6)
 
 
-30)
+30)SELECT department,COUNT(r_no) AS count
+FROM student 
+WHERE age<18
+GROUP BY department 
+HAVING COUNT(r_no)>1
+ORDER BY COUNT(r_no) DESC;
+![Screenshot (294)](https://github.com/user-attachments/assets/2d32e77e-1c1a-43f2-8d4f-cb4eebdf4071)
+
+31)CREATE TABLE branch (
+branch_id INT PRIMARY KEY ,
+br_name VARCHAR(30) NOT NULL,
+adrs VARCHAR(200) );
+![Screenshot (295)](https://github.com/user-attachments/assets/a65949bf-ed40-4c22-995a-165772fd508c)
+
+32)INSERT INTO branch VALUES(1,"Chennai","ABC Road");
+INSERT INTO branch VALUES(2,"Coimbatore","5th Block");
+INSERT INTO branch VALUES(3,"Mumbai","XYZ Road");
+INSERT INTO branch VALUES(4,"Hydrabad","south Street");
+![Screenshot (296)](https://github.com/user-attachments/assets/8c62ad6d-0397-477a-bc55-9951ab5afb08)
+
+33)CREATE TABLE employee (
+e_no INT PRIMARY KEY,
+name VARCHAR(30),
+department VARCHAR(5),
+age INT,
+branch_id INT,
+CONSTRAINT FK_branchId FOREIGN KEY(branch_id) REFERENCES branch(branch_id));
+![Screenshot (297)](https://github.com/user-attachments/assets/a1c3572a-3f84-41e5-8ba3-54f0c3160bc6)
+
+34)INSERT INTO employee VALUES(1,'Ram','ADMIN',1000000,2);
+INSERT INTO employee VALUES(2,'Harini','MANAGER',2500000,2);
+INSERT INTO employee VALUES(3,'George','SALES',2000000,1);
+INSERT INTO employee VALUES(4,'Ramya','SALES',1300000,2);
+INSERT INTO employee VALUES(5,'Meena','HR',2000000,3);
+INSERT INTO employee VALUES(6,'Ashok','MANAGER',3000000,1);
+INSERT INTO employee VALUES(7,'Abdul','HR',2000000,1);
+![Screenshot (298)](https://github.com/user-attachments/assets/0883bd6a-3051-4ea3-94dc-e2adf1d3704a)
+
+35)SELECT * FROM student
+![Screenshot (299)](https://github.com/user-attachments/assets/999c1601-2e32-467d-b907-4345dc7d9575)
+
+36)SELECT * FROM branch;
+![Screenshot (300)](https://github.com/user-attachments/assets/d7062112-541d-43e7-996b-375769f8a436)
+
+37)SELECT employee.e_no, Employee.name, Employee.department,branch.br_name
+FROM Employee
+INNER JOIN branch
+ON Employee.branch_id=branch.branch_id
+ORDER BY e_no;
+![Screenshot (301)](https://github.com/user-attachments/assets/8f61b2fe-fe36-4924-acf9-87b6037cc175)
+
+38)SELECT student.r_no, student.name, student.department,branch.br_name
+FROM student
+RIGHT JOIN branch
+ON student.branch_id=branch.branch_id
+ORDER BY r_no;
+![Screenshot (302)](https://github.com/user-attachments/assets/904bf820-df70-4d09-a6b9-ac0a614465ed)
+
+39)SELECT Employee .e_no, Employee .name, Employee .department,branch.br_name
+FROM Employee 
+LEFT JOIN branch
+ON Employee .branch_id=branch.branch_id
+ORDER BY e_no;
+![Screenshot (303)](https://github.com/user-attachments/assets/a5c93e6c-ed35-4e87-ac16-94891c78f6d7)
+
+40)SELECT Employee .e_no, Employee .name, Employee .department,branch.br_name
+FROM Employee 
+CROSS JOIN branch
+![Screenshot (304)](https://github.com/user-attachments/assets/eec1ded0-e77f-4534-9e58-7aee7213974c)
+![Screenshot (305)](https://github.com/user-attachments/assets/63c47746-217a-411a-aba4-1c3b0218a6d2)
+![Screenshot (306)](https://github.com/user-attachments/assets/388d446d-005b-410f-93c4-f6407e893cff)
+
+41)SELECT * FROM branch
+UNION 
+SELECT * FROM employee;
+![Screenshot (307)](https://github.com/user-attachments/assets/629ea178-c018-4f5a-8edf-147c788240f7)
+
+42)SELECT branch_id,br_name
+FROM branch
+WHERE EXISTS 
+( SELECT * FROM employee
+WHERE department="ADMIN" AND branch.branch_id = employee.branch_id);
+![Screenshot (308)](https://github.com/user-attachments/assets/e80d4ef1-ba3d-4c6d-ba14-3e76d4a0fbad)
+
+43)SELECT * FROM employee 
+WHERE branch_id <> ALL ( SELECT branch_id FROM branch
+WHERE br_name IN ("Coimbatore"));
+![Screenshot (309)](https://github.com/user-attachments/assets/fef0879f-663d-4ea3-84d3-2e9d06570e28)
+
+44)CREATE VIEW emp_branch
+AS
+SELECT employee.emp_id,employee.ename,employee.job_desc,branch.br_name
+FROM employee
+INNER JOIN branch
+ON employee.branch_id=branch.branch_id
+ORDER BY emp_id;
+![Screenshot (310)](https://github.com/user-attachments/assets/a6327b4a-636b-4a5c-992a-cddf035cf18b)
+
+45)DROP VIEW emp_branch
+![Screenshot (311)](https://github.com/user-attachments/assets/8f9c652a-36fb-4f8b-af17-bdd6c7ebe81d)
+
+46)CREATE OR replACE VIEW emp_branch
+AS 
+SELECT employee.emp_id,employee.ename,employee.departmentr_name
+FROM employee
+INNER JOIN branch
+ON employee.branch_id=branch.branch_id;
+![Screenshot (312)](https://github.com/user-attachments/assets/5e4bd8b1-1954-4a25-a73c-1d907837db6a)
+
 
 
 
