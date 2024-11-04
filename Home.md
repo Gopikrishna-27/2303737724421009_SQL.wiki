@@ -99,8 +99,48 @@ FROM student;
 FROM student
 ![Screenshot 2024-11-04 154012](https://github.com/user-attachments/assets/8bfdc763-2b58-4169-ac51-53f203d909b7)
 
-23)
+23)SELECT MIN(age) FROM student;
+![Screenshot 2024-11-04 154736](https://github.com/user-attachments/assets/cfd3cff9-b8a2-4a13-bd74-22288d245acb)
 
+24)SELECT MAX(age) FROM student;
+![Screenshot 2024-11-04 154829](https://github.com/user-attachments/assets/f07197b7-572a-466b-8153-7df0d3298ae0)
+
+25)SELECT name,CONCAT(cgpa,"%")
+FROM student;
+![Screenshot 2024-11-04 155003](https://github.com/user-attachments/assets/99c62fb8-87c1-4739-94a4-325f1ca933a7)
+
+26)ALTER TABLE student ADD COLUMN address;
+![Screenshot 2024-11-04 155135](https://github.com/user-attachments/assets/6a279035-a3e4-456e-8567-eb6922ab8c37)
+
+27)UPDATE  student 
+SET address="thiruchengode"
+WHERE reg_no= 1;
+UPDATE  student 
+SET address="trichy"
+WHERE reg_no= 2;
+UPDATE  student 
+SET address="thiruchengode"
+WHERE reg_no= 3;
+UPDATE  student 
+SET address="madurai"
+WHERE reg_no= 4;
+UPDATE  student 
+SET address="salem"
+WHERE reg_no= 5;
+![Screenshot 2024-11-04 155435](https://github.com/user-attachments/assets/c22e4911-1511-4e92-bfe8-c41e77876cc2)
+
+28)SELECT department,FORMAT(AVG(cgpa),0) AVG_CGPA
+FROM student 
+GROUP BY department;
+![Screenshot 2024-11-04 155643](https://github.com/user-attachments/assets/e5106ac4-8fc7-4c3b-8a31-46e07371cacc)
+
+29)SELECT department,COUNT(reg_no) count
+FROM student 
+GROUP BY department;
+![Screenshot 2024-11-04 160107](https://github.com/user-attachments/assets/a5b2e1a2-7b6a-4786-8704-4b7f8c5a09c6)
+
+
+30)
 
 
 
